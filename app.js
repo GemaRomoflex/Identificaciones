@@ -1,4 +1,4 @@
-/**
+﻿/**
  * FLEX VISUAL MANAGEMENT & SIGNAGE SYSTEM
  * Core Application Controller - Version 2.5
  * Auto-TitleCase & Exact Straight-Corner Guillotine Standard
@@ -827,7 +827,7 @@ class FlexSignageApp {
       item.qty = copies;
       item.icon = '🏭';
       item.title = nameEn || 'Estación de Trabajo';
-      item.subtitle = `${nameEs} • ${stationSize} cm • ${includeLogo ? 'Con Logo Flex' : 'Sin Logo'}`;
+      item.subtitle = `${nameEs} • ${stationSize} cm • ${includeLogo ? 'Con Logo Axiom' : 'Sin Logo'}`;
 
     } else if (cat === 'bin') {
       const binSize = document.getElementById('bin-size')?.value || '4x10';
@@ -1374,7 +1374,7 @@ class FlexSignageApp {
             <span class="processes-progress-pct">${pct}%</span>
           </div>
           <div style="background:#e2e8f0; height:3px; border-radius:2px; margin-bottom:6px; overflow:hidden;">
-            <div style="background:#009add; height:100%; width:${pct}%;"></div>
+            <div style="background:#D5FF56; height:100%; width:${pct}%;"></div>
           </div>
           <div class="processes-list">
             ${order.processes.map((proc, idx) => `
@@ -1766,7 +1766,7 @@ class FlexSignageApp {
       pptx.defineLayout({ name: 'LETTER_LANDSCAPE', width: 11.0, height: 8.5 });
       pptx.layout = 'LETTER_LANDSCAPE';
 
-      const assets = window.FLEX_ASSETS || {};
+      const assets = window.AXIOM_ASSETS || window.FLEX_ASSETS || {};
       const items = (order.items && order.items.length > 0) ? order.items : [order];
 
       const generatedCount = this.buildPptxPackLayout(pptx, items, assets);
@@ -2029,7 +2029,7 @@ class FlexSignageApp {
     if (isAuto) {
       slide.addShape(shapeRect, {
         x: p.x, y: p.y, w: p.w, h: p.h,
-        line: { color: '009ADD', width: 4.0 },
+        line: { color: 'D5FF56', width: 4.0 },
         fill: { color: 'FFFFFF' }
       });
 
@@ -2107,7 +2107,7 @@ class FlexSignageApp {
     // Formato Estándar 9 x 12.5 cm
     slide.addShape(shapeRect, {
       x: p.x, y: p.y, w: p.w, h: p.h,
-      line: { color: '009ADD', width: 3.0 },
+      line: { color: 'D5FF56', width: 3.0 },
       fill: { color: 'FFFFFF' }
     });
 
@@ -2277,11 +2277,11 @@ class FlexSignageApp {
 
         slide.addShape(shapeRect, {
           x: mainX, y: botY, w: wLogo, h: botH,
-          fill: { color: '009ADD' }, line: { color: '009ADD', width: 0 }
+          fill: { color: 'D5FF56' }, line: { color: 'D5FF56', width: 0 }
         });
-        slide.addText('flex', {
+        slide.addText('axiom', {
           x: mainX, y: botY, w: wLogo, h: botH,
-          fontFace: 'Century Gothic', fontSize: Math.max(7, botH * 14), bold: true, color: 'FFFFFF', align: 'center', valign: 'middle'
+          fontFace: 'Century Gothic', fontSize: Math.max(7, botH * 14), bold: true, color: '0F172A', align: 'center', valign: 'middle'
         });
 
         slide.addShape(shapeRect, {
@@ -2343,20 +2343,20 @@ class FlexSignageApp {
     } else {
       slide.addShape(shapeRect, {
         x: mainX, y: botY, w: mainW, h: botH,
-        fill: { color: '009ADD' }, line: { color: '009ADD', width: 0 }
+        fill: { color: 'D5FF56' }, line: { color: 'D5FF56', width: 0 }
       });
 
       const descText = this.toTitleCase(order.commonName || 'Material');
       const textW = order.includeLogo ? (mainW - 0.70) : (mainW - 0.16);
       slide.addText(descText, {
         x: mainX + 0.08, y: botY, w: textW, h: botH,
-        fontFace: 'Century Gothic', fontSize: Math.max(7, botH * 14), bold: true, color: 'FFFFFF', align: 'left', valign: 'middle'
+        fontFace: 'Century Gothic', fontSize: Math.max(7, botH * 14), bold: true, color: '0F172A', align: 'left', valign: 'middle'
       });
 
       if (order.includeLogo) {
-        slide.addText('flex', {
+        slide.addText('axiom', {
           x: mainX + mainW - 0.65, y: botY, w: 0.60, h: botH,
-          fontFace: 'Century Gothic', fontSize: Math.max(7.5, botH * 16), bold: true, color: 'FFFFFF', align: 'right', valign: 'middle'
+          fontFace: 'Century Gothic', fontSize: Math.max(7.5, botH * 16), bold: true, color: '0F172A', align: 'right', valign: 'middle'
         });
       }
     }
@@ -2440,7 +2440,7 @@ class FlexSignageApp {
     const shapeRect = (pptx.shapes && pptx.shapes.RECTANGLE) || (pptx.ShapeType && pptx.ShapeType.rect) || 'rect';
     slide.addShape(shapeRect, {
       x: p.x, y: p.y, w: p.w, h: p.h,
-      line: { color: '009ADD', width: 3 },
+      line: { color: 'D5FF56', width: 3 },
       fill: { color: 'FFFFFF' }
     });
 
@@ -2463,7 +2463,7 @@ class FlexSignageApp {
 
     slide.addText('SLOT', {
       x: p.x + 0.2, y: p.y + 4.4, w: p.w - 0.4, h: 0.8,
-      fontFace: 'Century Gothic', fontSize: 28, bold: true, color: '009ADD', align: 'center'
+      fontFace: 'Century Gothic', fontSize: 28, bold: true, color: '0F172A', align: 'center'
     });
 
     if (order.includeLogo && assets.flexLogo) {
@@ -2483,7 +2483,7 @@ class FlexSignageApp {
     // Marco oficial azul
     slide.addShape(shapeRect, {
       x: p.x, y: p.y, w: p.w, h: p.h,
-      line: { color: '009ADD', width: 3.0 },
+      line: { color: 'D5FF56', width: 3.0 },
       fill: { color: 'FFFFFF' }
     });
 
@@ -2543,7 +2543,7 @@ class FlexSignageApp {
       fontFace: 'Century Gothic', fontSize: 6.5, italic: true, color: '64748B'
     });
 
-    // Logo Flex oficial en esquina inferior derecha
+    // Logo Axiom oficial en esquina inferior derecha
     if (order.includeLogo && assets.flexLogo) {
       slide.addImage({
         data: assets.flexLogo,
@@ -2558,16 +2558,16 @@ class FlexSignageApp {
     slide.addShape(shapeRect, {
       x: p.x, y: p.y, w: p.w, h: p.h,
       fill: { color: 'FFFFFF' },
-      line: { color: '004F8A', width: 4.0 }
+      line: { color: 'D5FF56', width: 4.0 }
     });
 
     slide.addShape(shapeRect, {
       x: p.x, y: p.y, w: p.w, h: 1.20,
-      fill: { color: '004F8A' },
-      line: { color: '004F8A', width: 0 }
+      fill: { color: '0F172A' },
+      line: { color: 'D5FF56', width: 0 }
     });
 
-    slide.addText('FLEX VISUAL MANAGEMENT', {
+    slide.addText('AXIOM VISUAL MANAGEMENT', {
       x: p.x + 0.40, y: p.y + 0.20, w: p.w - 0.80, h: 0.80,
       fontFace: 'Century Gothic', fontSize: 24, bold: true, color: 'FFFFFF', align: 'left', valign: 'middle'
     });
@@ -2582,7 +2582,7 @@ class FlexSignageApp {
 
     slide.addText(aerialEs, {
       x: p.x + 0.40, y: p.y + 3.40, w: p.w - 0.80, h: 1.00,
-      fontFace: 'Century Gothic', fontSize: 32, bold: true, color: '009ADD', align: 'center', valign: 'middle'
+      fontFace: 'Century Gothic', fontSize: 32, bold: true, color: '0F172A', align: 'center', valign: 'middle'
     });
 
     if (order.includeLogo && assets.flexLogo) {
@@ -2621,7 +2621,7 @@ class FlexSignageApp {
       pptx.defineLayout({ name: 'LETTER_LANDSCAPE', width: 11.0, height: 8.5 });
       pptx.layout = 'LETTER_LANDSCAPE';
 
-      const assets = window.FLEX_ASSETS || {};
+      const assets = window.AXIOM_ASSETS || window.FLEX_ASSETS || {};
 
       const count = this.buildPptxPackLayout(pptx, candidateOrders, assets);
       if (count === 0) {
