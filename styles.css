@@ -35,8 +35,8 @@
   /* Status Colors */
   --status-pending: #f59e0b;
   --status-pending-bg: #fef3c7;
-  --status-process: #0284c7;
-  --status-process-bg: #e0f2fe;
+  --status-process: #84cc16;
+  --status-process-bg: #f7fee7;
   --status-ready: #10b981;
   --status-ready-bg: #d1fae5;
   --status-delivered: #6b7280;
@@ -495,8 +495,9 @@ input:checked + .slider:before {
 }
 
 .preview-badge-live {
-  background: #e0f2fe;
-  color: #0284c7;
+  background: #f7fee7;
+  color: #3f6212;
+  border: 1px solid #d9f99d;
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1827,8 +1828,9 @@ input:checked + .slider:before {
 .cart-item-qty {
   font-weight: 700;
   font-size: 0.85rem;
-  background: #e0f2fe;
-  color: #0369a1;
+  background: #f7fee7;
+  color: #3f6212;
+  border: 1px solid #d9f99d;
   padding: 3px 9px;
   border-radius: 12px;
   white-space: nowrap;

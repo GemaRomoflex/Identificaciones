@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Axiom | Portal de Señalética y Visual Management</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=axiom20261130_2">
   <!-- Local offline assets & PPTX generator -->
-  <script src="assets/assets.js"></script>
-  <script src="assets/pptxgen.bundle.js"></script>
+  <script src="assets/assets.js?v=axiom20261130_2"></script>
+  <script src="assets/pptxgen.bundle.js?v=axiom20261130_2"></script>
 </head>
 <body>
   <div class="app-container">
@@ -196,7 +199,7 @@
                         </label>
                       </div>
 
-                      <div id="card-toggle-station-logo" class="toggle-card" onclick="app.toggleCheck('check-station-logo')">
+                      <div id="card-toggle-station-logo" class="toggle-card active" onclick="app.toggleCheck('check-station-logo')">
                         <div class="toggle-card-info">
                           <span class="toggle-card-icon">🏷️</span>
                           <div class="toggle-card-text">
@@ -205,7 +208,7 @@
                           </div>
                         </div>
                         <label class="switch" onclick="event.stopPropagation()">
-                          <input type="checkbox" id="check-station-logo" onchange="app.onToggleCardChange('station-logo')">
+                          <input type="checkbox" id="check-station-logo" checked onchange="app.onToggleCardChange('station-logo')">
                           <span class="slider"></span>
                         </label>
                       </div>
@@ -287,7 +290,7 @@
                   </div>
 
                   <div class="form-group-full">
-                    <div id="card-toggle-bin-logo" class="toggle-card" onclick="app.toggleCheck('check-bin-logo')">
+                    <div id="card-toggle-bin-logo" class="toggle-card active" onclick="app.toggleCheck('check-bin-logo')">
                       <div class="toggle-card-info">
                         <span class="toggle-card-icon">🏷️</span>
                         <div class="toggle-card-text">
@@ -296,7 +299,7 @@
                         </div>
                       </div>
                       <label class="switch" onclick="event.stopPropagation()">
-                        <input type="checkbox" id="check-bin-logo" onchange="app.onToggleCardChange('bin-logo')">
+                        <input type="checkbox" id="check-bin-logo" checked onchange="app.onToggleCardChange('bin-logo')">
                         <span class="slider"></span>
                       </label>
                     </div>
@@ -333,7 +336,7 @@
                     <input type="number" id="scrap-qty" class="form-control" value="2" min="1" max="20">
                   </div>
                   <div class="form-group-full">
-                    <div id="card-toggle-scrap-logo" class="toggle-card" onclick="app.toggleCheck('check-scrap-logo')">
+                    <div id="card-toggle-scrap-logo" class="toggle-card active" onclick="app.toggleCheck('check-scrap-logo')">
                       <div class="toggle-card-info">
                         <span class="toggle-card-icon">🏷️</span>
                         <div class="toggle-card-text">
@@ -342,7 +345,7 @@
                         </div>
                       </div>
                       <label class="switch" onclick="event.stopPropagation()">
-                        <input type="checkbox" id="check-scrap-logo" onchange="app.onToggleCardChange('scrap-logo')">
+                        <input type="checkbox" id="check-scrap-logo" checked onchange="app.onToggleCardChange('scrap-logo')">
                         <span class="slider"></span>
                       </label>
                     </div>
@@ -366,7 +369,7 @@
                     <input type="number" id="slot-qty" class="form-control" value="3" min="1" max="50">
                   </div>
                   <div class="form-group-full">
-                    <div id="card-toggle-slot-logo" class="toggle-card" onclick="app.toggleCheck('check-slot-logo')">
+                    <div id="card-toggle-slot-logo" class="toggle-card active" onclick="app.toggleCheck('check-slot-logo')">
                       <div class="toggle-card-info">
                         <span class="toggle-card-icon">🏷️</span>
                         <div class="toggle-card-text">
@@ -375,7 +378,7 @@
                         </div>
                       </div>
                       <label class="switch" onclick="event.stopPropagation()">
-                        <input type="checkbox" id="check-slot-logo" onchange="app.onToggleCardChange('slot-logo')">
+                        <input type="checkbox" id="check-slot-logo" checked onchange="app.onToggleCardChange('slot-logo')">
                         <span class="slider"></span>
                       </label>
                     </div>
@@ -408,7 +411,7 @@
                     <input type="number" id="traveler-qty" class="form-control" value="4" min="1" max="30">
                   </div>
                   <div class="form-group-full">
-                    <div id="card-toggle-traveler-logo" class="toggle-card" onclick="app.toggleCheck('check-traveler-logo')">
+                    <div id="card-toggle-traveler-logo" class="toggle-card active" onclick="app.toggleCheck('check-traveler-logo')">
                       <div class="toggle-card-info">
                         <span class="toggle-card-icon">🏷️</span>
                         <div class="toggle-card-text">
@@ -417,7 +420,7 @@
                         </div>
                       </div>
                       <label class="switch" onclick="event.stopPropagation()">
-                        <input type="checkbox" id="check-traveler-logo" onchange="app.onToggleCardChange('traveler-logo')">
+                        <input type="checkbox" id="check-traveler-logo" checked onchange="app.onToggleCardChange('traveler-logo')">
                         <span class="slider"></span>
                       </label>
                     </div>
@@ -445,7 +448,7 @@
                     <input type="number" id="aerial-qty" class="form-control" value="1" min="1" max="10">
                   </div>
                   <div class="form-group-full">
-                    <div id="card-toggle-aerial-logo" class="toggle-card" onclick="app.toggleCheck('check-aerial-logo')">
+                    <div id="card-toggle-aerial-logo" class="toggle-card active" onclick="app.toggleCheck('check-aerial-logo')">
                       <div class="toggle-card-info">
                         <span class="toggle-card-icon">🏷️</span>
                         <div class="toggle-card-text">
@@ -454,7 +457,7 @@
                         </div>
                       </div>
                       <label class="switch" onclick="event.stopPropagation()">
-                        <input type="checkbox" id="check-aerial-logo" onchange="app.onToggleCardChange('aerial-logo')">
+                        <input type="checkbox" id="check-aerial-logo" checked onchange="app.onToggleCardChange('aerial-logo')">
                         <span class="slider"></span>
                       </label>
                     </div>
@@ -613,7 +616,7 @@
 
                   <!-- Fila Inferior: Flex Logo en esquina inferior derecha -->
                   <div class="replica-bottom-row">
-                    <img id="replica-img-logo" src="assets/axiom_logo.png" alt="Axiom" class="replica-flex-logo" style="display:none;">
+                    <img id="replica-img-logo" src="assets/axiom_logo.png" alt="Axiom" class="replica-flex-logo" style="display:block;">
                   </div>
                 </div>
               </div>
@@ -649,12 +652,12 @@
                     <!-- Inferior Simple: Banner Azul con Nombre Común y Logo Axiom -->
                     <div class="bin-desc-bar" id="replica-bin-desc-bar">
                       <span id="replica-bin-common-name-txt">Tornillo M4 x 12mm</span>
-                      <img id="replica-bin-logo-simple" src="assets/axiom_logo.png" alt="Axiom" class="bin-flex-logo-white" style="display:none;">
+                      <img id="replica-bin-logo-simple" src="assets/axiom_logo.png" alt="Axiom" class="bin-flex-logo-white" style="display:block;">
                     </div>
 
                     <!-- Inferior Min-Max: 4 bloques coloreados con Logo Axiom, Min, Max y RP -->
                     <div class="bin-metrics-bar" id="replica-bin-metrics-bar" style="display:none;">
-                      <div class="bin-segment-logo" id="replica-bin-logo-seg" style="display:none;">
+                      <div class="bin-segment-logo" id="replica-bin-logo-seg" style="display:flex;">
                         <img src="assets/axiom_logo.png" alt="Axiom" class="bin-flex-logo-white">
                       </div>
                       <div class="bin-segment-box seg-min">
@@ -680,7 +683,7 @@
                   </div>
                   <div class="scrap-title-standard">Scrap</div>
                   <div class="scrap-bottom-row">
-                    <img id="replica-scrap-logo" src="assets/axiom_logo.png" alt="Axiom" style="height:24px; filter:brightness(0) invert(1); display:none;">
+                    <img id="replica-scrap-logo" src="assets/axiom_logo.png" alt="Axiom" style="height:24px; filter:brightness(0) invert(1); display:block;">
                   </div>
                 </div>
               </div>
@@ -695,7 +698,7 @@
                   <div class="slot-label-text">SLOT</div>
                   <div id="replica-slot-num" class="slot-number-big">1</div>
                   <div class="slot-bottom-row">
-                    <img id="replica-slot-logo" src="assets/axiom_logo.png" alt="Axiom" style="height:22px; display:none;">
+                    <img id="replica-slot-logo" src="assets/axiom_logo.png" alt="Axiom" style="height:22px; display:block;">
                   </div>
                 </div>
               </div>
@@ -735,7 +738,7 @@
                   </div>
                   <div class="traveler-bottom-row">
                     <span id="replica-traveler-footer-note" class="traveler-footer-note">Solo usar en carros para transporte de WIP</span>
-                    <img id="replica-traveler-logo" src="assets/axiom_logo.png" alt="Axiom" style="height:22px; display:none;">
+                    <img id="replica-traveler-logo" src="assets/axiom_logo.png" alt="Axiom" style="height:22px; display:block;">
                   </div>
                 </div>
               </div>
@@ -751,7 +754,7 @@
                     <div id="replica-aerial-sub" class="hanging-sign-subtitle">Lineas de PCR</div>
                   </div>
                   <div class="hanging-bottom-row">
-                    <img id="replica-aerial-logo" src="assets/axiom_logo.png" alt="Axiom" style="height:24px; display:none;">
+                    <img id="replica-aerial-logo" src="assets/axiom_logo.png" alt="Axiom" style="height:24px; display:block;">
                   </div>
                 </div>
               </div>
@@ -973,6 +976,6 @@
   </div>
 
   <!-- Main Application Logic -->
-  <script src="app.js"></script>
+  <script src="app.js?v=axiom20261130_2"></script>
 </body>
 </html>

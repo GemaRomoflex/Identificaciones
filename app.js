@@ -1715,7 +1715,7 @@ class FlexSignageApp {
       mockOrder.flowDirection = this.flowDirection;
       mockOrder.isCritical = document.getElementById('check-is-critical')?.checked || false;
       mockOrder.isSeated = document.getElementById('check-is-seated')?.checked || false;
-      mockOrder.includeLogo = document.getElementById('check-station-logo')?.checked || false;
+      mockOrder.includeLogo = (document.getElementById('check-station-logo') ? document.getElementById('check-station-logo').checked : true);
       mockOrder.copies = parseInt(document.getElementById('station-copies')?.value) || 4;
     } else if (category === 'bin') {
       mockOrder.binType = document.getElementById('bin-sub-type')?.value || 'simple';
@@ -1726,28 +1726,28 @@ class FlexSignageApp {
       mockOrder.maxVal = document.getElementById('bin-max')?.value.trim() || '150';
       mockOrder.rpVal = document.getElementById('bin-rp')?.value.trim() || '50';
       mockOrder.photoDataUrl = this.binPhotoDataUrl;
-      mockOrder.includeLogo = document.getElementById('check-bin-logo')?.checked || false;
+      mockOrder.includeLogo = (document.getElementById('check-bin-logo') ? document.getElementById('check-bin-logo').checked : true);
       mockOrder.qty = parseInt(document.getElementById('bin-qty')?.value) || 8;
     } else if (category === 'scrap') {
       mockOrder.scrapSize = document.getElementById('scrap-size')?.value || '9x12.5';
       mockOrder.scrapLine = document.getElementById('scrap-line')?.value.trim() || 'Línea de Planta';
-      mockOrder.includeLogo = document.getElementById('check-scrap-logo')?.checked || false;
+      mockOrder.includeLogo = (document.getElementById('check-scrap-logo') ? document.getElementById('check-scrap-logo').checked : true);
       mockOrder.qty = parseInt(document.getElementById('scrap-qty')?.value) || 4;
     } else if (category === 'slot') {
       mockOrder.slotNumber = document.getElementById('slot-number')?.value.trim() || '1';
       mockOrder.rackName = document.getElementById('slot-rack-name')?.value.trim() || 'RACK IST';
-      mockOrder.includeLogo = document.getElementById('check-slot-logo')?.checked || false;
+      mockOrder.includeLogo = (document.getElementById('check-slot-logo') ? document.getElementById('check-slot-logo').checked : true);
       mockOrder.qty = parseInt(document.getElementById('slot-qty')?.value) || 3;
     } else if (category === 'traveler') {
       mockOrder.travelerType = document.getElementById('traveler-type')?.value || 'Carro';
       mockOrder.travelerSize = '9x12.5';
       mockOrder.isReusableTemplate = true;
-      mockOrder.includeLogo = document.getElementById('check-traveler-logo')?.checked || false;
+      mockOrder.includeLogo = (document.getElementById('check-traveler-logo') ? document.getElementById('check-traveler-logo').checked : true);
       mockOrder.qty = parseInt(document.getElementById('traveler-qty')?.value) || 4;
     } else if (category === 'aerial') {
       mockOrder.aerialNameEn = document.getElementById('aerial-name-en')?.value.trim() || 'PCR Lines';
       mockOrder.aerialNameEs = document.getElementById('aerial-name-es')?.value.trim() || 'Lineas de PCR';
-      mockOrder.includeLogo = document.getElementById('check-aerial-logo')?.checked || false;
+      mockOrder.includeLogo = (document.getElementById('check-aerial-logo') ? document.getElementById('check-aerial-logo').checked : true);
       mockOrder.qty = parseInt(document.getElementById('aerial-qty')?.value) || 1;
     }
 
@@ -2095,10 +2095,11 @@ class FlexSignageApp {
         fontFace: 'Century Gothic', fontSize: 18, bold: true, color: '000000', align: 'center', valign: 'middle'
       });
 
-      if (order.includeLogo && assets.flexLogo) {
+      const axiomLogoData = (assets && (assets.axiomLogo || assets.flexLogo));
+      if (order.includeLogo !== false && axiomLogoData) {
         slide.addImage({
-          data: assets.flexLogo,
-          x: p.x + p.w - 1.80, y: p.y + p.h - 0.76, w: 1.50, h: 0.65
+          data: axiomLogoData,
+          x: p.x + p.w - 2.10, y: p.y + p.h - 0.85, w: 1.80, h: 0.65
         });
       }
       return;
@@ -2178,10 +2179,11 @@ class FlexSignageApp {
       });
     }
 
-    if (order.includeLogo && assets.flexLogo) {
+    const axiomLogoData = (assets && (assets.axiomLogo || assets.flexLogo));
+    if (order.includeLogo !== false && axiomLogoData) {
       slide.addImage({
-        data: assets.flexLogo,
-        x: p.x + p.w - 0.92, y: p.y + p.h - 0.56, w: 0.78, h: 0.40
+        data: axiomLogoData,
+        x: p.x + p.w - 1.35, y: p.y + p.h - 0.58, w: 1.20, h: 0.43
       });
     }
   }
@@ -2279,10 +2281,14 @@ class FlexSignageApp {
           x: mainX, y: botY, w: wLogo, h: botH,
           fill: { color: 'D5FF56' }, line: { color: 'D5FF56', width: 0 }
         });
-        slide.addText('axiom', {
-          x: mainX, y: botY, w: wLogo, h: botH,
-          fontFace: 'Century Gothic', fontSize: Math.max(7, botH * 14), bold: true, color: '0F172A', align: 'center', valign: 'middle'
-        });
+        const axiomLogoData = (assets && (assets.axiomLogo || assets.flexLogo));
+        if (axiomLogoData) {
+          slide.addImage({
+            data: axiomLogoData,
+            x: mainX + 0.04, y: botY + 0.02, w: wLogo - 0.08, h: botH - 0.04,
+            sizing: { type: 'contain' }
+          });
+        }
 
         slide.addShape(shapeRect, {
           x: mainX + wLogo, y: botY, w: wMin, h: botH,
@@ -2346,17 +2352,19 @@ class FlexSignageApp {
         fill: { color: 'D5FF56' }, line: { color: 'D5FF56', width: 0 }
       });
 
+      const axiomLogoData = (assets && (assets.axiomLogo || assets.flexLogo));
+      const textW = (order.includeLogo !== false && axiomLogoData) ? (mainW - 1.15) : (mainW - 0.16);
       const descText = this.toTitleCase(order.commonName || 'Material');
-      const textW = order.includeLogo ? (mainW - 0.70) : (mainW - 0.16);
       slide.addText(descText, {
         x: mainX + 0.08, y: botY, w: textW, h: botH,
         fontFace: 'Century Gothic', fontSize: Math.max(7, botH * 14), bold: true, color: '0F172A', align: 'left', valign: 'middle'
       });
 
-      if (order.includeLogo) {
-        slide.addText('axiom', {
-          x: mainX + mainW - 0.65, y: botY, w: 0.60, h: botH,
-          fontFace: 'Century Gothic', fontSize: Math.max(7.5, botH * 16), bold: true, color: '0F172A', align: 'right', valign: 'middle'
+      if (order.includeLogo !== false && axiomLogoData) {
+        slide.addImage({
+          data: axiomLogoData,
+          x: mainX + mainW - 1.05, y: botY + 0.02, w: 0.95, h: botH - 0.04,
+          sizing: { type: 'contain' }
         });
       }
     }
@@ -2466,10 +2474,11 @@ class FlexSignageApp {
       fontFace: 'Century Gothic', fontSize: 28, bold: true, color: '0F172A', align: 'center'
     });
 
-    if (order.includeLogo && assets.flexLogo) {
+    const axiomLogoData = (assets && (assets.axiomLogo || assets.flexLogo));
+    if (order.includeLogo !== false && axiomLogoData) {
       slide.addImage({
-        data: assets.flexLogo,
-        x: p.x + p.w - 1.1, y: p.y + p.h - 0.7, w: 0.85, h: 0.42
+        data: axiomLogoData,
+        x: p.x + p.w - 1.25, y: p.y + p.h - 0.65, w: 1.10, h: 0.40
       });
     }
   }
@@ -2544,10 +2553,11 @@ class FlexSignageApp {
     });
 
     // Logo Axiom oficial en esquina inferior derecha
-    if (order.includeLogo && assets.flexLogo) {
+    const axiomLogoData = (assets && (assets.axiomLogo || assets.flexLogo));
+    if (order.includeLogo !== false && axiomLogoData) {
       slide.addImage({
-        data: assets.flexLogo,
-        x: p.x + p.w - 1.02, y: p.y + p.h - 0.69, w: 0.85, h: 0.45
+        data: axiomLogoData,
+        x: p.x + p.w - 1.35, y: p.y + p.h - 0.58, w: 1.20, h: 0.43
       });
     }
   }
@@ -2585,10 +2595,11 @@ class FlexSignageApp {
       fontFace: 'Century Gothic', fontSize: 32, bold: true, color: '0F172A', align: 'center', valign: 'middle'
     });
 
-    if (order.includeLogo && assets.flexLogo) {
+    const axiomLogoData = (assets && (assets.axiomLogo || assets.flexLogo));
+    if (order.includeLogo !== false && axiomLogoData) {
       slide.addImage({
-        data: assets.flexLogo,
-        x: p.x + p.w - 1.80, y: p.y + p.h - 0.90, w: 1.50, h: 0.70
+        data: axiomLogoData,
+        x: p.x + p.w - 2.20, y: p.y + p.h - 0.95, w: 1.90, h: 0.68
       });
     }
   }
@@ -2629,7 +2640,7 @@ class FlexSignageApp {
         return;
       }
 
-      const filename = `Lote_Identificaciones_Flex_${new Date().toISOString().slice(0, 10)}.pptx`;
+      const filename = `Lote_Identificaciones_Axiom_${new Date().toISOString().slice(0, 10)}.pptx`;
       pptx.writeFile({ fileName: filename })
         .then(() => {
           this.showToast(`📥 Descargando lote completo (${count} piezas): ${filename}`);
