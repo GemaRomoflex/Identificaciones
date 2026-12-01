@@ -577,6 +577,60 @@ class FlexSignageApp {
     this.refreshLivePreview();
   }
 
+  getTravelerTemplateMeta(type) {
+    const map = {
+      'Carro': {
+        title: 'Carro en Flujo WIP (9 x 12.5 cm)',
+        sizeLabel: '9x12.5',
+        dimText: 'Dimensiones: 9 cm x 12.5 cm',
+        subtitlePrefix: 'Plantilla estándar reutilizable',
+        layout: 'standard',
+        pptxSpec: { w: 4.92, h: 3.54, isFullSlide: false }
+      },
+      'Rack': {
+        title: 'Rack WIP (9 x 12.5 cm)',
+        sizeLabel: '9x12.5',
+        dimText: 'Dimensiones: 9 cm x 12.5 cm',
+        subtitlePrefix: 'Plantilla estándar reutilizable',
+        layout: 'standard',
+        pptxSpec: { w: 4.92, h: 3.54, isFullSlide: false }
+      },
+      'repair_vertical': {
+        title: 'Reparación • Carta Vertical (19.6 x 26.2 cm)',
+        sizeLabel: '19.6x26.2',
+        dimText: 'Dimensiones: 19.6 x 26.2 cm (Carta Vertical)',
+        subtitlePrefix: 'Estación de Origen / Tipo de Reparación / Destino',
+        layout: 'vertical',
+        pptxSpec: { w: 10.30, h: 7.71, isFullSlide: true }
+      },
+      'failure_vertical': {
+        title: 'Reparación Falla y Modo de Falla • Vertical (19.6 x 26.2 cm)',
+        sizeLabel: '19.6x26.2',
+        dimText: 'Dimensiones: 19.6 x 26.2 cm (Carta Vertical)',
+        subtitlePrefix: 'Origen / Tipo de Falla / Modo de Falla / Destino',
+        layout: 'vertical',
+        pptxSpec: { w: 10.30, h: 7.71, isFullSlide: true }
+      },
+      'repair_internal': {
+        title: 'Reparación - Interno (13.5 x 24.5 cm)',
+        sizeLabel: '13.5x24.5',
+        dimText: 'Dimensiones: 13.5 x 24.5 cm • REPARACIÓN-INTERNO',
+        subtitlePrefix: 'Origen / Tipo de Falla (Básica, Media, Crítica) / Destino',
+        layout: 'horizontal',
+        pptxSpec: { w: 9.65, h: 5.31, isFullSlide: true }
+      },
+      'mfg_scp_assy': {
+        title: 'Manufactura SCP-ASSY-IST (13.5 x 24.5 cm)',
+        sizeLabel: '13.5x24.5',
+        dimText: 'Dimensiones: 13.5 x 24.5 cm • MANUFACTURA-SCP-ASSY-IST-ETC',
+        subtitlePrefix: 'Estación origen / Estación destino',
+        layout: 'horizontal',
+        pptxSpec: { w: 9.65, h: 5.31, isFullSlide: true }
+      }
+    };
+    return map[type] || map['Carro'];
+  }
+
   /* ========================================================================
      REAL-TIME WYSIWYG PREVIEW REPLICA
      Aplica automáticamente Title Case y estándares visuales de Flex
@@ -751,23 +805,76 @@ class FlexSignageApp {
 
     } else if (this.currentCategory === 'traveler') {
       const type = document.getElementById('traveler-type')?.value || 'Carro';
-      const typeTag = document.getElementById('replica-traveler-type');
-      if (typeTag) typeTag.textContent = type;
-
-      const originRow = document.getElementById('replica-traveler-origin-row');
-      const footerNote = document.getElementById('replica-traveler-footer-note');
-
-      if (type === 'Rack') {
-        if (originRow) originRow.style.display = 'none';
-        if (footerNote) footerNote.textContent = 'Solo usar en racks destinados a almacenamiento de WIP';
-      } else {
-        if (originRow) originRow.style.display = 'flex';
-        if (footerNote) footerNote.textContent = 'Solo usar en carros para transporte de WIP';
-      }
-
+      const meta = this.getTravelerTemplateMeta(type);
       const includeTravelerLogo = document.getElementById('check-traveler-logo')?.checked || false;
-      const travelerLogo = document.getElementById('replica-traveler-logo');
-      if (travelerLogo) travelerLogo.style.display = includeTravelerLogo ? 'block' : 'none';
+
+      const dimTag = document.getElementById('preview-traveler-dimension-tag');
+      if (dimTag) dimTag.textContent = meta.dimText;
+
+      const stdCard = document.getElementById('replica-traveler-standard');
+      const axiomCard = document.getElementById('replica-traveler-axiom');
+
+      if (meta.layout === 'standard') {
+        if (stdCard) stdCard.style.display = 'flex';
+        if (axiomCard) axiomCard.style.display = 'none';
+
+        const typeTag = document.getElementById('replica-traveler-type');
+        if (typeTag) typeTag.textContent = type;
+
+        const originRow = document.getElementById('replica-traveler-origin-row');
+        const footerNote = document.getElementById('replica-traveler-footer-note');
+
+        if (type === 'Rack') {
+          if (originRow) originRow.style.display = 'none';
+          if (footerNote) footerNote.textContent = 'Solo usar en racks destinados a almacenamiento de WIP';
+        } else {
+          if (originRow) originRow.style.display = 'flex';
+          if (footerNote) footerNote.textContent = 'Solo usar en carros para transporte de WIP';
+        }
+
+        const travelerLogo = document.getElementById('replica-traveler-logo');
+        if (travelerLogo) travelerLogo.style.display = includeTravelerLogo ? 'block' : 'none';
+      } else {
+        if (stdCard) stdCard.style.display = 'none';
+        if (axiomCard) {
+          axiomCard.style.display = 'flex';
+          axiomCard.classList.toggle('is-vertical', meta.layout === 'vertical');
+          axiomCard.classList.toggle('is-horizontal', meta.layout === 'horizontal');
+        }
+
+        const axiomLogo = document.getElementById('replica-traveler-axiom-logo');
+        if (axiomLogo) axiomLogo.style.display = includeTravelerLogo ? 'block' : 'none';
+
+        const bodyEl = document.getElementById('replica-traveler-axiom-body');
+        if (bodyEl) {
+          const lineField = (label) => `
+            <div class="traveler-axiom-field">
+              <div class="traveler-axiom-label">${label}</div>
+              <div class="traveler-axiom-write-line"></div>
+            </div>
+          `;
+          const failChecks = `
+            <div class="traveler-axiom-field" style="gap: 8px;">
+              <div class="traveler-axiom-label">Tipo de Falla:</div>
+              <div class="traveler-axiom-checks-row">
+                <span class="traveler-axiom-check-item"><span class="traveler-axiom-check-box"></span>Básica</span>
+                <span class="traveler-axiom-check-item"><span class="traveler-axiom-check-box"></span>Media</span>
+                <span class="traveler-axiom-check-item"><span class="traveler-axiom-check-box"></span>Crítica</span>
+              </div>
+            </div>
+          `;
+
+          if (type === 'repair_vertical') {
+            bodyEl.innerHTML = lineField('Estación de Origen:') + lineField('Tipo de Reparación:') + lineField('Estación de Destino:');
+          } else if (type === 'failure_vertical') {
+            bodyEl.innerHTML = lineField('Estación de Origen:') + failChecks + lineField('Modo de Falla:') + lineField('Estación de Destino:');
+          } else if (type === 'repair_internal') {
+            bodyEl.innerHTML = lineField('Estación de Origen:') + failChecks + lineField('Estación de Destino:');
+          } else if (type === 'mfg_scp_assy') {
+            bodyEl.innerHTML = lineField('Estación origen:') + lineField('Estación destino:');
+          }
+        }
+      }
 
     } else if (this.currentCategory === 'aerial') {
       const aerialEn = this.toTitleCase(document.getElementById('aerial-name-en')?.value.trim() || 'PCR Lines');
@@ -884,17 +991,18 @@ class FlexSignageApp {
 
     } else if (cat === 'traveler') {
       const travelerType = document.getElementById('traveler-type')?.value || 'Carro';
+      const meta = this.getTravelerTemplateMeta(travelerType);
       const includeLogo = document.getElementById('check-traveler-logo')?.checked || false;
       const qty = parseInt(document.getElementById('traveler-qty')?.value) || 4;
 
       item.travelerType = travelerType;
-      item.travelerSize = '9x12.5';
+      item.travelerSize = meta.sizeLabel;
       item.isReusableTemplate = true;
       item.includeLogo = includeLogo;
       item.qty = qty;
       item.icon = '🛒';
-      item.title = `${travelerType} en Flujo WIP (9x12.5 cm)`;
-      item.subtitle = `Plantilla estándar reutilizable • ${includeLogo ? 'Con Logo' : 'Sin Logo'}`;
+      item.title = meta.title;
+      item.subtitle = `${meta.subtitlePrefix} • ${includeLogo ? 'Con Logo' : 'Sin Logo'}`;
 
     } else if (cat === 'aerial') {
       const aerialEn = this.toTitleCase(document.getElementById('aerial-name-en')?.value.trim() || '');
@@ -1739,8 +1847,10 @@ class FlexSignageApp {
       mockOrder.includeLogo = (document.getElementById('check-slot-logo') ? document.getElementById('check-slot-logo').checked : true);
       mockOrder.qty = parseInt(document.getElementById('slot-qty')?.value) || 3;
     } else if (category === 'traveler') {
-      mockOrder.travelerType = document.getElementById('traveler-type')?.value || 'Carro';
-      mockOrder.travelerSize = '9x12.5';
+      const travelerType = document.getElementById('traveler-type')?.value || 'Carro';
+      const meta = this.getTravelerTemplateMeta(travelerType);
+      mockOrder.travelerType = travelerType;
+      mockOrder.travelerSize = meta.sizeLabel;
       mockOrder.isReusableTemplate = true;
       mockOrder.includeLogo = (document.getElementById('check-traveler-logo') ? document.getElementById('check-traveler-logo').checked : true);
       mockOrder.qty = parseInt(document.getElementById('traveler-qty')?.value) || 4;
@@ -1839,7 +1949,7 @@ class FlexSignageApp {
       return { w: 3.00, h: 6.50, isFullSlide: false };
     }
     if (cat === 'traveler') {
-      return { w: 4.92, h: 3.54, isFullSlide: false };
+      return this.getTravelerTemplateMeta(item.travelerType).pptxSpec;
     }
     return null;
   }
@@ -1887,13 +1997,13 @@ class FlexSignageApp {
 
     if (unitsToPack.length === 0) return 0;
 
-    // 1. Tarjetas de página completa (Línea Automática 13.5x24.5 o Letrero Aéreo 9.5x5.5)
+    // 1. Tarjetas de página completa (Línea Automática 13.5x24.5, Letrero Aéreo o Carros/Racks AXIOM)
     const fullSlideUnits = unitsToPack.filter(u => u.isFullSlide);
     for (const unit of fullSlideUnits) {
       const slide = pptx.addSlide();
       const p = {
-        x: Math.max(0.4, (11.0 - unit.w) / 2),
-        y: Math.max(0.4, (8.5 - unit.h) / 2),
+        x: Math.max(0.25, (11.0 - unit.w) / 2),
+        y: Math.max(0.25, (8.5 - unit.h) / 2),
         w: unit.w,
         h: unit.h
       };
@@ -2483,13 +2593,222 @@ class FlexSignageApp {
     }
   }
 
-  /* 5. Carro / Rack Viajero Reutilizable (9x12.5 cm) */
+  /* 5. Carro / Rack Viajero Reutilizable (Estándar 9x12.5 cm + Formatos AXIOM Carta Vertical y 13.5x24.5 cm) */
   drawPptxTraveler(slide, p, order, assets, pptx) {
     const shapeRect = (pptx.shapes && pptx.shapes.RECTANGLE) || (pptx.ShapeType && pptx.ShapeType.rect) || 'rect';
-    const isRack = (order.travelerType === 'Rack');
+    const type = order.travelerType || 'Carro';
+    const axiomLogoData = (assets && (assets.axiomLogo || assets.flexLogo));
+
+    // ---- NUEVOS FORMATOS AXIOM CARTA VERTICAL (19.6 x 26.2 cm, rotado 270° en hoja Carta Horizontal) ----
+    if (type === 'repair_vertical' || type === 'failure_vertical') {
+      const PW = p.h; // 7.71 in (ancho vertical)
+      const PH = p.w; // 10.30 in (alto vertical)
+
+      // Marco exterior verde AXIOM
+      slide.addShape(shapeRect, {
+        x: p.x, y: p.y, w: p.w, h: p.h,
+        line: { color: 'D5FF56', width: 4.0 },
+        fill: { color: 'FFFFFF' }
+      });
+
+      // Helpers que mapean coordenadas verticales (u: 0..PW, v: 0..PH) a hoja horizontal rotada 270°
+      const addPortText = (text, u, v, uw, uh, extraOpts = {}) => {
+        const cx = p.x + v + uh / 2;
+        const cy = p.y + p.h - (u + uw / 2);
+        slide.addText(text, {
+          x: cx - uw / 2,
+          y: cy - uh / 2,
+          w: uw,
+          h: uh,
+          rotate: 270,
+          fontFace: 'Century Gothic',
+          bold: true,
+          color: '000000',
+          valign: 'middle',
+          ...extraOpts
+        });
+      };
+
+      const addPortImage = (data, u, v, uw, uh) => {
+        const cx = p.x + v + uh / 2;
+        const cy = p.y + p.h - (u + uw / 2);
+        slide.addImage({
+          data: data,
+          x: cx - uw / 2,
+          y: cy - uh / 2,
+          w: uw,
+          h: uh,
+          rotate: 270
+        });
+      };
+
+      const addPortLine = (u, v, uw) => {
+        slide.addShape(shapeRect, {
+          x: p.x + v - 0.015,
+          y: p.y + p.h - (u + uw),
+          w: 0.03,
+          h: uw,
+          fill: { color: '181818' },
+          line: { color: '181818', width: 0 }
+        });
+      };
+
+      const addPortCheckBox = (u, v, size) => {
+        slide.addShape(shapeRect, {
+          x: p.x + v,
+          y: p.y + p.h - (u + size),
+          w: size,
+          h: size,
+          fill: { color: 'FFFFFF' },
+          line: { color: 'D5FF56', width: 2.25 }
+        });
+      };
+
+      // RoHS en esquina superior derecha (vista vertical)
+      if (assets.rohsBadge) {
+        addPortImage(assets.rohsBadge, PW - 1.30, 0.35, 1.00, 1.05);
+      }
+
+      if (type === 'repair_vertical') {
+        addPortText('Estación de Origen:', 0.45, 1.25, PW - 0.90, 0.80, { fontSize: 36, align: 'center' });
+        addPortLine(0.90, 2.60, PW - 1.80);
+
+        addPortText('Tipo de Reparación:', 0.45, 3.75, PW - 0.90, 0.80, { fontSize: 36, align: 'center' });
+        addPortLine(0.90, 5.10, PW - 1.80);
+
+        addPortText('Estación de Destino:', 0.45, 6.25, PW - 0.90, 0.80, { fontSize: 36, align: 'center' });
+        addPortLine(0.90, 7.60, PW - 1.80);
+      } else {
+        addPortText('Estación de Origen:', 0.45, 1.10, PW - 0.90, 0.75, { fontSize: 36, align: 'center' });
+        addPortLine(0.90, 2.30, PW - 1.80);
+
+        addPortText('Tipo de Falla:', 0.45, 2.80, PW - 0.90, 0.75, { fontSize: 36, align: 'center' });
+
+        // Checkboxes: Básica, Media, Crítica
+        const boxSize = 0.38;
+        addPortCheckBox(0.65, 3.85, boxSize);
+        addPortText('Básica', 1.12, 3.66, 1.65, 0.75, { fontSize: 28, align: 'left' });
+
+        addPortCheckBox(2.90, 3.85, boxSize);
+        addPortText('Media', 3.37, 3.66, 1.65, 0.75, { fontSize: 28, align: 'left' });
+
+        addPortCheckBox(5.15, 3.85, boxSize);
+        addPortText('Crítica', 5.62, 3.66, 1.65, 0.75, { fontSize: 28, align: 'left' });
+
+        addPortText('Modo de Falla:', 0.45, 4.70, PW - 0.90, 0.75, { fontSize: 36, align: 'center' });
+        addPortLine(0.90, 5.90, PW - 1.80);
+
+        addPortText('Estación de Destino:', 0.45, 6.60, PW - 0.90, 0.75, { fontSize: 36, align: 'center' });
+        addPortLine(0.90, 7.80, PW - 1.80);
+      }
+
+      // Logo Axiom en esquina inferior derecha (vista vertical)
+      if (order.includeLogo !== false && axiomLogoData) {
+        addPortImage(axiomLogoData, PW - 3.65, PH - 1.38, 3.35, 1.20);
+      }
+      return;
+    }
+
+    // ---- NUEVOS FORMATOS AXIOM HORIZONTALES (13.5 x 24.5 cm = 9.65 x 5.31 in) ----
+    if (type === 'repair_internal' || type === 'mfg_scp_assy') {
+      const headerLabel = (type === 'repair_internal') ? 'REPARACIÓN-INTERNO' : 'MANUFACTURA-SCP-ASSY-IST-ETC';
+
+      // Referencia fuera del borde de corte (igual al PPTX original)
+      slide.addText(headerLabel, {
+        x: p.x, y: 0.40, w: p.w, h: 0.75,
+        fontFace: 'Century Gothic', fontSize: 30, bold: true, color: '181818', align: 'left', valign: 'middle'
+      });
+
+      // Marco exterior verde AXIOM
+      slide.addShape(shapeRect, {
+        x: p.x, y: p.y, w: p.w, h: p.h,
+        line: { color: 'D5FF56', width: 4.0 },
+        fill: { color: 'FFFFFF' }
+      });
+
+      // RoHS en esquina superior derecha
+      if (assets.rohsBadge) {
+        slide.addImage({
+          data: assets.rohsBadge,
+          x: p.x + p.w - 1.25, y: p.y + 0.20, w: 1.00, h: 1.05
+        });
+      }
+
+      if (type === 'repair_internal') {
+        slide.addText('Estación de Origen:', {
+          x: p.x + 0.30, y: p.y + 0.20, w: p.w - 0.60, h: 0.70,
+          fontFace: 'Century Gothic', fontSize: 34, bold: true, color: '000000', align: 'center', valign: 'middle'
+        });
+        slide.addShape(shapeRect, {
+          x: p.x + 1.55, y: p.y + 1.30, w: 6.55, h: 0.03,
+          fill: { color: '181818' }, line: { color: '181818', width: 0 }
+        });
+
+        slide.addText('Tipo de Falla:', {
+          x: p.x + 0.30, y: p.y + 1.52, w: p.w - 0.60, h: 0.65,
+          fontFace: 'Century Gothic', fontSize: 34, bold: true, color: '000000', align: 'center', valign: 'middle'
+        });
+
+        const checks = [
+          { label: 'Básica', x: p.x + 1.60 },
+          { label: 'Media', x: p.x + 3.85 },
+          { label: 'Crítica', x: p.x + 6.10 }
+        ];
+        checks.forEach(c => {
+          slide.addShape(shapeRect, {
+            x: c.x, y: p.y + 2.48, w: 0.38, h: 0.38,
+            fill: { color: 'FFFFFF' }, line: { color: 'D5FF56', width: 2.25 }
+          });
+          slide.addText(c.label, {
+            x: c.x + 0.48, y: p.y + 2.32, w: 1.65, h: 0.70,
+            fontFace: 'Century Gothic', fontSize: 28, bold: true, color: '000000', align: 'left', valign: 'middle'
+          });
+        });
+
+        slide.addText('Estación de Destino:', {
+          x: p.x + 0.30, y: p.y + 3.45, w: p.w - 0.60, h: 0.70,
+          fontFace: 'Century Gothic', fontSize: 34, bold: true, color: '000000', align: 'center', valign: 'middle'
+        });
+        slide.addShape(shapeRect, {
+          x: p.x + 1.25, y: p.y + 4.65, w: 6.15, h: 0.03,
+          fill: { color: '181818' }, line: { color: '181818', width: 0 }
+        });
+      } else {
+        // mfg_scp_assy (Slide 4)
+        slide.addText('Estación origen:', {
+          x: p.x + 0.30, y: p.y + 0.35, w: p.w - 0.60, h: 0.80,
+          fontFace: 'Century Gothic', fontSize: 36, bold: true, color: '181818', align: 'center', valign: 'middle'
+        });
+        slide.addShape(shapeRect, {
+          x: p.x + 1.20, y: p.y + 2.30, w: 7.25, h: 0.03,
+          fill: { color: '181818' }, line: { color: '181818', width: 0 }
+        });
+
+        slide.addText('Estación destino:', {
+          x: p.x + 0.30, y: p.y + 2.75, w: p.w - 0.60, h: 0.80,
+          fontFace: 'Century Gothic', fontSize: 36, bold: true, color: '181818', align: 'center', valign: 'middle'
+        });
+        slide.addShape(shapeRect, {
+          x: p.x + 1.20, y: p.y + 4.45, w: 6.20, h: 0.03,
+          fill: { color: '181818' }, line: { color: '181818', width: 0 }
+        });
+      }
+
+      // Logo Axiom en esquina inferior derecha
+      if (order.includeLogo !== false && axiomLogoData) {
+        slide.addImage({
+          data: axiomLogoData,
+          x: p.x + p.w - 1.95, y: p.y + p.h - 0.80, w: 1.80, h: 0.65
+        });
+      }
+      return;
+    }
+
+    // ---- FORMATOS ESTÁNDAR WIP (Carro / Rack 9 x 12.5 cm) ----
+    const isRack = (type === 'Rack');
     const headerTitle = isRack ? 'RACK' : 'CARRO';
 
-    // Marco oficial azul
+    // Marco oficial verde AXIOM
     slide.addShape(shapeRect, {
       x: p.x, y: p.y, w: p.w, h: p.h,
       line: { color: 'D5FF56', width: 3.0 },
@@ -2553,7 +2872,6 @@ class FlexSignageApp {
     });
 
     // Logo Axiom oficial en esquina inferior derecha
-    const axiomLogoData = (assets && (assets.axiomLogo || assets.flexLogo));
     if (order.includeLogo !== false && axiomLogoData) {
       slide.addImage({
         data: axiomLogoData,

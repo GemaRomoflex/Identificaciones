@@ -7,10 +7,10 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Axiom | Portal de Señalética y Visual Management</title>
-  <link rel="stylesheet" href="styles.css?v=axiom20261130_2">
+  <link rel="stylesheet" href="styles.css?v=axiom20261201_1">
   <!-- Local offline assets & PPTX generator -->
-  <script src="assets/assets.js?v=axiom20261130_2"></script>
-  <script src="assets/pptxgen.bundle.js?v=axiom20261130_2"></script>
+  <script src="assets/assets.js?v=axiom20261201_1"></script>
+  <script src="assets/pptxgen.bundle.js?v=axiom20261201_1"></script>
 </head>
 <body>
   <div class="app-container">
@@ -392,18 +392,28 @@
                   <div class="banner-icon">♻️</div>
                   <div class="banner-content">
                     <strong>Plantilla Estándar Reutilizable (5S+1)</strong>
-                    <p>Las identificaciones para Carros y Racks se entregan con plantilla estándar enmicada vacía (9 x 12.5 cm). En piso se llenan a mano con plumón borrable (Área, Encargado, Origen/Destino y Qty) para reciclaje continuo. No se requieren datos adicionales de la pieza.</p>
+                    <p>Las identificaciones para Carros y Racks se entregan con plantilla estándar enmicada vacía (9 x 12.5 cm, 13.5 x 24.5 cm o Carta Vertical 19.6 x 26.2 cm). En piso se llenan a mano con plumón borrable para reutilización continua. No se requieren datos adicionales de la pieza.</p>
                   </div>
                 </div>
 
                 <div class="form-grid" style="margin-top: 14px;">
                   <div>
                     <label class="form-label" for="traveler-type">
-                      Tipo de Contenedor <span class="required-star">*</span>
+                      Tipo de Identificación <span class="required-star">*</span>
                     </label>
                     <select id="traveler-type" class="form-control" onchange="app.refreshLivePreview()">
-                      <option value="Carro">Carro en Flujo WIP (9 x 12.5 cm)</option>
-                      <option value="Rack">Rack WIP (9 x 12.5 cm)</option>
+                      <optgroup label="Estándar WIP (9 x 12.5 cm)">
+                        <option value="Carro">Carro en Flujo WIP • 9 x 12.5 cm</option>
+                        <option value="Rack">Rack WIP • 9 x 12.5 cm</option>
+                      </optgroup>
+                      <optgroup label="AXIOM Carta Vertical (19.6 x 26.2 cm)">
+                        <option value="repair_vertical">Reparación (Origen / Tipo de Reparación / Destino) • Vertical</option>
+                        <option value="failure_vertical">Reparación con Falla y Modo de Falla • Vertical</option>
+                      </optgroup>
+                      <optgroup label="AXIOM Horizontal (13.5 x 24.5 cm)">
+                        <option value="repair_internal">Reparación - Interno (Origen / Tipo de Falla / Destino) • 13.5 x 24.5 cm</option>
+                        <option value="mfg_scp_assy">Manufactura - SCP / ASSY / IST / Etc. (Origen / Destino) • 13.5 x 24.5 cm</option>
+                      </optgroup>
                     </select>
                   </div>
                   <div>
@@ -703,10 +713,10 @@
                 </div>
               </div>
 
-              <!-- 5. Mockup Carro / Rack Reutilizable (Exacto a Slides 29-30) -->
+              <!-- 5. Mockup Carro / Rack Reutilizable (Estándar WIP y Formatos AXIOM) -->
               <div id="preview-traveler-box" style="display:none;">
                 <div class="preview-dimension-tag" id="preview-traveler-dimension-tag">Dimensiones: 9 cm x 12.5 cm</div>
-                <div class="traveler-replica">
+                <div id="replica-traveler-standard" class="traveler-replica">
                   <div class="traveler-top-row">
                     <div class="traveler-type-group">
                       <div id="replica-traveler-type" class="traveler-type-tag">Carro</div>
@@ -739,6 +749,19 @@
                   <div class="traveler-bottom-row">
                     <span id="replica-traveler-footer-note" class="traveler-footer-note">Solo usar en carros para transporte de WIP</span>
                     <img id="replica-traveler-logo" src="assets/axiom_logo.png" alt="Axiom" style="height:22px; display:block;">
+                  </div>
+                </div>
+
+                <!-- Nuevos Formatos AXIOM Carros y Racks (Vertical Carta y Horizontal 13.5x24.5 cm) -->
+                <div id="replica-traveler-axiom" class="traveler-axiom-replica is-vertical" style="display:none;">
+                  <div class="traveler-axiom-top-row">
+                    <img src="assets/rohs_badge.png" alt="RoHS" class="traveler-axiom-rohs">
+                  </div>
+                  <div id="replica-traveler-axiom-body" class="traveler-axiom-body">
+                    <!-- Renderizado dinámico -->
+                  </div>
+                  <div class="traveler-axiom-bottom-row">
+                    <img id="replica-traveler-axiom-logo" src="assets/axiom_logo.png" alt="Axiom" class="traveler-axiom-logo">
                   </div>
                 </div>
               </div>
@@ -976,6 +999,6 @@
   </div>
 
   <!-- Main Application Logic -->
-  <script src="app.js?v=axiom20261130_2"></script>
+  <script src="app.js?v=axiom20261201_1"></script>
 </body>
 </html>
